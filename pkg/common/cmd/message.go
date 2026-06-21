@@ -5,7 +5,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	rpcmessage "github.com/learnyoutube/white-label-chat/internal/rpc/message"
+	messagerpc "github.com/learnyoutube/white-label-chat/internal/message-rpc"
+	messageconfig "github.com/learnyoutube/white-label-chat/internal/message-rpc/config"
 	"github.com/learnyoutube/white-label-chat/pkg/common/config"
 	"github.com/learnyoutube/white-label-chat/pkg/common/startrpc"
 	"github.com/spf13/cobra"
@@ -13,11 +14,11 @@ import (
 
 type MessageRpcCmd struct {
 	*RootCmd
-	messageConfig *rpcmessage.Config
+	messageConfig *messageconfig.Config
 }
 
 func NewMessageRpcCmd() *MessageRpcCmd {
-	messageConfig := &rpcmessage.Config{}
+	messageConfig := &messageconfig.Config{}
 	ret := &MessageRpcCmd{messageConfig: messageConfig}
 	ret.RootCmd = NewRootCmd("message-rpc")
 	ret.Command.RunE = func(cmd *cobra.Command, args []string) error {
@@ -26,7 +27,7 @@ func NewMessageRpcCmd() *MessageRpcCmd {
 		}
 		ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 		defer stop()
-		return startrpc.Start(ctx, &messageConfig.RpcConfig, &messageConfig.Discovery, ret.Index(), messageConfig.Discovery.Message, messageConfig, rpcmessage.Start)
+		return startrpc.Start(ctx, &messageConfig.RpcConfig, &messageConfig.Discovery, ret.Index(), messageConfig.Discovery.Message, messageConfig, messagerpc.Start)
 	}
 	return ret
 }
