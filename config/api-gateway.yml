@@ -2,3 +2,8 @@ api:
   listenIP: 0.0.0.0
   port: 10000
   mode: debug
+
+rpcTargets:
+  auth: 127.0.0.1:11001
+  user: 127.0.0.1:11002
+  message: 127.0.0.1:11003

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package message;
+
+option go_package = "github.com/learnyoutube/white-label-chat/pkg/common/protocol/message;message";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+
+service MessageService {
+  rpc Ping(google.protobuf.Empty) returns (google.protobuf.Struct);
+}

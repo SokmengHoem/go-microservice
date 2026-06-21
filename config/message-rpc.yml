@@ -7,3 +7,11 @@ discovery:
   auth: auth-rpc-service
   user: user-rpc-service
   message: message-rpc-service
+database:
+  driver: postgres
+  host: localhost
+  port: 5432
+  user: postgres
+  password: "123"
+  name: chat_system_db
+  sslMode: disable

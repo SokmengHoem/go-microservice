@@ -15,6 +15,12 @@ type API struct {
 	Mode     string `mapstructure:"mode"`
 }
 
+type RPCTargets struct {
+	Auth    string `mapstructure:"auth"`
+	User    string `mapstructure:"user"`
+	Message string `mapstructure:"message"`
+}
+
 type RPC struct {
 	ListenIP     string `mapstructure:"listenIP"`
 	RegisterIP   string `mapstructure:"registerIP"`
@@ -26,4 +32,14 @@ type Discovery struct {
 	Auth    string `mapstructure:"auth"`
 	User    string `mapstructure:"user"`
 	Message string `mapstructure:"message"`
+}
+
+type Postgres struct {
+	Driver   string `mapstructure:"driver"`
+	Host     string `mapstructure:"host"`
+	Port     int    `mapstructure:"port"`
+	User     string `mapstructure:"user"`
+	Password string `mapstructure:"password"`
+	Name     string `mapstructure:"name"`
+	SSLMode  string `mapstructure:"sslMode"`
 }
