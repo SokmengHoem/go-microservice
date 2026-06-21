@@ -1,0 +1,9 @@
+rpc:
+  listenIP: 0.0.0.0
+  registerIP: ""
+  ports: [11003]
+  autoSetPorts: false
+discovery:
+  auth: auth-rpc-service
+  user: user-rpc-service
+  message: message-rpc-service
