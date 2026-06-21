@@ -5,8 +5,63 @@ package message;
 option go_package = "github.com/learnyoutube/white-label-chat/pkg/common/protocol/message;message";
 
 import "google/protobuf/empty.proto";
-import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
 
+// MessageService owns message CRUD. API gateway should call these RPCs
+// through pkg/rpcli, matching the OpenIM pattern of generated protocol
+// clients wrapped by thin repo-local client helpers.
 service MessageService {
-  rpc Ping(google.protobuf.Empty) returns (google.protobuf.Struct);
+  rpc Ping(google.protobuf.Empty) returns (PingResp);
+  rpc CreateMessage(CreateMessageReq) returns (Message);
+  rpc GetMessage(GetMessageReq) returns (Message);
+  rpc ListMessages(ListMessagesReq) returns (ListMessagesResp);
+  rpc UpdateMessage(UpdateMessageReq) returns (Message);
+  rpc DeleteMessage(DeleteMessageReq) returns (DeleteMessageResp);
+}
+
+// Message is the API contract for one chat message.
+message Message {
+  string id = 1;
+  string conversation_id = 2;
+  string sender_id = 3;
+  string content = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message PingResp {
+  string service = 1;
+  string message = 2;
+  string database = 3;
+}
+
+message CreateMessageReq {
+  string conversation_id = 1;
+  string sender_id = 2;
+  string content = 3;
+}
+
+message GetMessageReq {
+  string id = 1;
+}
+
+message ListMessagesReq {
+  string conversation_id = 1;
+}
+
+message ListMessagesResp {
+  repeated Message items = 1;
+}
+
+message UpdateMessageReq {
+  string id = 1;
+  string content = 2;
+}
+
+message DeleteMessageReq {
+  string id = 1;
+}
+
+message DeleteMessageResp {
+  bool deleted = 1;
 }

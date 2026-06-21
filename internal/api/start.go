@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	messageroutes "github.com/learnyoutube/white-label-chat/internal/api/message-service/message"
 	"github.com/learnyoutube/white-label-chat/pkg/rpcli"
 	"github.com/learnyoutube/white-label-chat/version"
 	"google.golang.org/grpc"
@@ -41,14 +42,7 @@ func Start(ctx context.Context, cfg *Config) error {
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": "api-gateway", "version": version.Version})
 	})
-	router.GET("/messages/ping", func(c *gin.Context) {
-		resp, err := messageClient.Ping(c.Request.Context())
-		if err != nil {
-			c.JSON(http.StatusBadGateway, gin.H{"error": err.Error()})
-			return
-		}
-		c.JSON(http.StatusOK, resp.AsMap())
-	})
+	messageroutes.RegisterRoutes(router, messageClient)
 
 	server := &http.Server{
 		Addr:              net.JoinHostPort(cfg.API.ListenIP, strconv.Itoa(cfg.API.Port)),
