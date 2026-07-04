@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package auth;
+
+
+option go_package = "github.com/learnyoutube/white-label-chat/pkg/common/protocol/auth;auth";
+
+service AuthService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  //rpc Login()
+}
+
+
+message RegisterRequest {
+   string email = 1;
+   string password = 2;
+}
+
+message RegisterResponse {
+  string userId = 1;
+  string token = 2;
+}
